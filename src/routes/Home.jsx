@@ -5,6 +5,7 @@ import { useAbrirTrabajo } from '@/components/AbrirTrabajo'
 import { LogoTextoUNLPAM } from '@/components/logo-texto-unlpam'
 import { LogoUNLPAM } from '@/components/logo-unlpam'
 import { LogoUPA } from '@/components/logo-upa'
+import { PieDePagina } from '@/components/AcercaDe'
 import MarcaTerminado from '@/components/MarcaTerminado'
 import { Button } from '@/components/ui/button'
 import { useProgreso } from '@/lib/progreso'
@@ -278,6 +279,7 @@ const Home = () => {
           </Link> */}
         </div>
       </section>
+      <PieDePagina />
     </section>
   )
 }
