@@ -28,14 +28,17 @@ const Home = () => {
           <LogoUPA className="w-[125px]" />
         </div>
       </div>
-      <h1 className="my-5 p-5 text-center text-3xl font-extrabold leading-none tracking-tight text-gray-900 dark:text-white md:text-4xl lg:text-5xl">
-        ¡Bienvenido a{' '}
-        <span className="logo">
-          <span className="texto-verde">GrID</span>
-          <span className="texto-rojo">IE</span>
-        </span>{' '}
-        Blocks!
+      <h1 className="mx-auto mt-8 w-full max-w-[520px] px-5">
+        <img
+          src="logo-gridie-blocks.svg"
+          alt="GrIDIE Blocks"
+          className="h-auto w-full"
+        />
       </h1>
+      <p className="mb-6 mt-4 px-5 text-center text-base text-gray-300 md:text-lg">
+        ¡Bienvenido! Programá Arduino con bloques, conectá el circuito y
+        probalo en el simulador.
+      </p>
       <div className="mb-5 flex flex-col items-center gap-1.5 text-center">
         <Button
           variant="secondary"

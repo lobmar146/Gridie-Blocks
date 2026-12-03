@@ -678,9 +678,12 @@ const PantallaDesafio = ({ titulo, consigna, toolBox, conexion }) => {
             className={`flex min-w-0 items-center ${esMovil ? 'gap-2' : 'space-x-4'}`}
           >
             <Link to="/">
-              <h1 className="rounded-md bg-white px-[5px] py-[2px] font-bold">
-                <span className="text-green-700">GrID</span>
-                <span className="texto-rojo">IE</span>
+              <h1>
+                <img
+                  src="logo-gridie.svg"
+                  alt="GrIDIE"
+                  className={esMovil ? 'h-6 w-auto' : 'h-7 w-auto'}
+                />
               </h1>{' '}
             </Link>
             <div className="flex min-w-0 items-center text-gray-300">
