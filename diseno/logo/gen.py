@@ -4,8 +4,8 @@ VERDE, ROJO, FONDO, BLANCO = '#26472d', '#db2c23', '#202020', '#ffffff'
 
 def bloque(x, y, w, h, color, r=10, n=1, arriba=True, abajo=True, extra=''):
     a, b, c = max(14*n, r + 4), 8*n, 18*n
-    top = f'H {x+a} l {b} {b} h {c} l {-b} {-b}' if arriba else ''
-    bot = f'H {x+a+2*b+c} l {-b} {b} h {-c} l {-b} {-b}' if abajo else ''
+    top = f'H {x+a} v {b} h {2*b+c} v {-b}' if arriba else ''
+    bot = f'H {x+a+2*b+c} v {b} h {-(2*b+c)} v {-b}' if abajo else ''
     return (f'<path fill="{color}" {extra} d="M {x+r} {y} {top} H {x+w-r} A {r} {r} 0 0 1 {x+w} {y+r} '
             f'V {y+h-r} A {r} {r} 0 0 1 {x+w-r} {y+h} {bot} H {x+r} A {r} {r} 0 0 1 {x} {y+h-r} V {y+r} A {r} {r} 0 0 1 {x+r} {y} Z"/>')
 
@@ -61,7 +61,7 @@ def bloque_c(x, y, w, titulo, hijos, color='#00796B', n=1.2):
     hin = sum(hh for _, _, hh in hijos)
     yb = y + h1 + hin
     d = (f'M {x+r} {y} H {x+w-r} A {r} {r} 0 0 1 {x+w} {y+r} V {y+h1-r} A {r} {r} 0 0 1 {x+w-r} {y+h1} '
-         f'H {x+arm+a+2*b+c} l {-b} {b} h {-c} l {-b} {-b} H {x+arm} V {yb} H {x+w-r} '
+         f'H {x+arm+a+2*b+c} v {b} h {-(2*b+c)} v {-b} H {x+arm} V {yb} H {x+w-r} '
          f'A {r} {r} 0 0 1 {x+w} {yb+r} V {yb+h2-r} A {r} {r} 0 0 1 {x+w-r} {yb+h2} H {x+r} '
          f'A {r} {r} 0 0 1 {x} {yb+h2-r} V {y+r} A {r} {r} 0 0 1 {x+r} {y} Z')
     s = f'<path fill="{color}" d="{d}"/>'
@@ -119,28 +119,9 @@ def chip(cx, cy, num, texto, color):
 
 def miniatura():
     s = f'<rect width="1200" height="630" fill="{FONDO}"/>'
-    s += '<radialGradient id="halo" cx=".5" cy="0" r=".75"><stop offset="0" stop-color="#2f5a39" stop-opacity=".55"/><stop offset="1" stop-color="#202020" stop-opacity="0"/></radialGradient>'
+    s += '<radialGradient id="halo" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#2f5a39" stop-opacity=".5"/><stop offset="1" stop-color="#202020" stop-opacity="0"/></radialGradient>'
     s += '<rect width="1200" height="630" fill="url(#halo)"/><rect width="1200" height="630" fill="url(#grilla)"/>'
-    s += palabra(600, 148, 86)
-    tag = 'Programá Arduino con bloques, conectá el circuito y probalo en el simulador'
-    s += f'<text x="600" y="210" text-anchor="middle" font-size="26" font-weight="500" fill="#cfcfcf">{tag}</text>'
-    # programa
-    s += bloque_c(70, 286, 330, 'Ejecutar por siempre', [
-        ('Encender Led en Pin 13', '#0D47A1', 46), ('Esperar 1 segundo', '#84651d', 46),
-        ('Apagar Led en Pin 13', '#0D47A1', 46), ('Esperar 1 segundo', '#84651d', 46)])
-    # pasos
-    for i, (t, c) in enumerate([('Programá', '#0D47A1'), ('Conectá', ROJO), ('Probá', '#1B8A3A')]):
-        s += chip(600, 340 + i*78, i+1, t, c)
-        if i < 2: s += f'<path d="M 600 {366+i*78} v 26" stroke="#4a4a4a" stroke-width="3" stroke-dasharray="5 5"/>'
-    s += '<path d="M 420 418 H 484" stroke="#4a4a4a" stroke-width="3" stroke-dasharray="6 7"/><path d="M 716 418 H 790" stroke="#4a4a4a" stroke-width="3" stroke-dasharray="6 7"/><path d="M 780 410 l 10 8 l -10 8" stroke="#4a4a4a" stroke-width="3" fill="none"/>'
-    # placa + LED
-    p, xg, x13, yp = placa(820, 330)
-    l, pa, pc, yl = led(1040, 232, 1.0)
-    s += p
-    s += f'<path d="M {x13} {yp} C {x13} {yp-50} {pc} {yl+40} {pc} {yl}" stroke="{ROJO}" stroke-width="5" fill="none" stroke-linecap="round"/>'
-    s += f'<path d="M {xg} {yp} C {xg} {yp-50} {pa} {yl+40} {pa} {yl}" stroke="#0e0e0e" stroke-width="5" fill="none" stroke-linecap="round"/>'
-    s += l
-    s += '<text x="600" y="600" text-anchor="middle" font-size="19" font-weight="500" fill="#8a8a8a">gridie-blocks.vercel.app  ·  UNLPam  ·  UPA</text>'
+    s += palabra(600, 360, 120)
     return s
 
 open('miniatura.svg', 'w').write(svg(1200, 630, miniatura()))
