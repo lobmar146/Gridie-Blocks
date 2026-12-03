@@ -3,7 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "description": "A Blockly-based IDE for Arduino",
-  "author": "Gridie",
+  "author": "Grupo GrIDIE - Facultad de Ciencias Exactas y Naturales, UNLPam",
+  "license": "MIT",
+  "homepage": "https://gridie.exactas.unlpam.edu.ar/",
   "type": "module",
   "main": "electron/main.js",
   "scripts": {

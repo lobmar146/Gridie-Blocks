@@ -3,7 +3,7 @@ import fs from 'fs'
 import path from 'path'
 import process from 'process'
 import { fileURLToPath, pathToFileURL } from 'url'
-import { app, BrowserWindow, ipcMain, net, protocol } from 'electron'
+import { app, BrowserWindow, ipcMain, net, protocol, shell } from 'electron'
 
 // Crear ventana principal (dev vs producción)
 const __filename = fileURLToPath(import.meta.url)
@@ -55,7 +55,11 @@ const createWindow = () => {
   win.webContents.setWindowOpenHandler(({ url }) => {
     const esDeGridie =
       url.startsWith('app://gridie/') || url.startsWith('http://localhost:5173/')
-    if (!esDeGridie) return { action: 'allow' }
+    // Los enlaces de afuera (GitHub, la licencia) se abren en el navegador del sistema.
+    if (!esDeGridie) {
+      if (/^https?:\/\//.test(url)) shell.openExternal(url)
+      return { action: 'deny' }
+    }
     return {
       action: 'allow',
       overrideBrowserWindowOptions: {
