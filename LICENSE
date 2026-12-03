@@ -1,10 +1,6 @@
 MIT License
 
-Copyright (c) 2024-2026 GrIDIE Blocks - Grupo GrIDIE, Facultad de Ciencias
-Exactas y Naturales, Universidad Nacional de La Pampa.
-Desarrollador principal: Martín Lobos. Colaborador: Lucas Díaz.
-Directores: Gustavo Astudillo y Silvia Bast.
-https://gridie.exactas.unlpam.edu.ar/
+Copyright (c) 2024-2026 Grupo GrIDIE, Facultad de Ciencias Exactas y Naturales, UNLPam
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -23,19 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-
-Third-party software / Software de terceros
-
-This license covers the GrIDIE Blocks source code only. Third-party software
-included in this repository or in the desktop app keeps its own license:
-
-- electron/arduino*, electron/arduino-cli.exe: Arduino CLI (GPL-3.0), Arduino
-  AVR core and Servo library (LGPL-2.1), AVR-GCC and AVRDUDE (GPL). They are
-  separate programs that GrIDIE Blocks runs; see the license files in those
-  folders.
-- simulador/vendor and public/simulador: ORBE by Alejandro Wurts
-  (MIT or Apache-2.0), https://github.com/orbefab/orbe
-- npm dependencies (Blockly: Apache-2.0; Electron, React, three.js and
-  others: MIT/ISC): see each package's license.
