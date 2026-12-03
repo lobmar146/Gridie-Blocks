@@ -3,6 +3,15 @@
 
 <head>
   <meta charset="UTF-8" />
+  <!-- Los archivos (./assets, ./img, ./config.js) se toman siempre desde la raíz del sitio,
+       aunque la página sea /ventana-simulador/1. En la app de escritorio la raíz es app://gridie/. -->
+  <base href="/" />
+  <script>
+    // En la web las direcciones van sin "#" (/Ejercicio1). Los enlaces viejos con "#"
+    // (p. ej. /#/Ejercicio1 embebido en Moodle) se pasan a la dirección nueva.
+    if (/^https?:$/.test(location.protocol) && location.hash.indexOf('#/') === 0)
+      history.replaceState(null, '', location.hash.slice(1))
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GrIDIE Blocks</title>
   <meta name="description" content="Programá Arduino con bloques, conectá el circuito y probalo en el simulador." />

@@ -112,24 +112,24 @@ Para 1 o 2 máquinas de prueba sobra. Para 600 alumnos al mismo tiempo no: ahí 
 
 ## Embeber un desafío en Moodle
 
-Cada desafío tiene su propia dirección: la del servidor + `#/` + el nombre del desafío.
+Cada desafío tiene su propia dirección: la del servidor + `/` + el nombre del desafío.
 
 | Desafío | Dirección (reemplazá `SERVIDOR`) |
 | --- | --- |
-| Clase 1 · Ejercicio 1: Encender un Led | `https://SERVIDOR/#/Ejercicio1` |
-| Clase 1 · Problema 1: Parpadear | `https://SERVIDOR/#/Problema1` |
-| Clase 1 · Ejercicio 2: Encender el Semáforo | `https://SERVIDOR/#/Ejercicio2` |
-| Clase 2 · Ejercicio 1: Parpadear 30 veces | `https://SERVIDOR/#/Ejercicio1Clase2` |
-| Clase 2 · Ejercicio 2: Parpadeando con Repetitivas | `https://SERVIDOR/#/Ejercicio2Clase2` |
-| Clase 2 · Problema 1: Señal de S.O.S | `https://SERVIDOR/#/Problema1Clase2` |
-| Clase 2 · Problema 2: Parpadear el Semáforo | `https://SERVIDOR/#/Problema2Clase2` |
-| Clase 2 · Problema 3: La Barrera | `https://SERVIDOR/#/Problema3Clase2` |
-| Clase 3 · Ejercicio 1: Detección de movimientos | `https://SERVIDOR/#/Ejercicio1Clase3` |
-| Clase 3 · Problema 1: Dejando de detectar movimiento | `https://SERVIDOR/#/Problema1Clase3` |
-| Clase 3 · Ejercicio 2: Sensando Distancias | `https://SERVIDOR/#/Ejercicio2Clase3` |
-| Clase 3 · Problema 2: Sensor de estacionamiento | `https://SERVIDOR/#/Problema2Clase3` |
-| Clase 4 · Desafío: Concept Card | `https://SERVIDOR/#/DesafioClase4` |
-| Clase 4 · Desafío: Sistema de riego inteligente | `https://SERVIDOR/#/DesafioHumedad` |
+| Clase 1 · Ejercicio 1: Encender un Led | `https://SERVIDOR/Ejercicio1` |
+| Clase 1 · Problema 1: Parpadear | `https://SERVIDOR/Problema1` |
+| Clase 1 · Ejercicio 2: Encender el Semáforo | `https://SERVIDOR/Ejercicio2` |
+| Clase 2 · Ejercicio 1: Parpadear 30 veces | `https://SERVIDOR/Ejercicio1Clase2` |
+| Clase 2 · Ejercicio 2: Parpadeando con Repetitivas | `https://SERVIDOR/Ejercicio2Clase2` |
+| Clase 2 · Problema 1: Señal de S.O.S | `https://SERVIDOR/Problema1Clase2` |
+| Clase 2 · Problema 2: Parpadear el Semáforo | `https://SERVIDOR/Problema2Clase2` |
+| Clase 2 · Problema 3: La Barrera | `https://SERVIDOR/Problema3Clase2` |
+| Clase 3 · Ejercicio 1: Detección de movimientos | `https://SERVIDOR/Ejercicio1Clase3` |
+| Clase 3 · Problema 1: Dejando de detectar movimiento | `https://SERVIDOR/Problema1Clase3` |
+| Clase 3 · Ejercicio 2: Sensando Distancias | `https://SERVIDOR/Ejercicio2Clase3` |
+| Clase 3 · Problema 2: Sensor de estacionamiento | `https://SERVIDOR/Problema2Clase3` |
+| Clase 4 · Desafío: Concept Card | `https://SERVIDOR/DesafioClase4` |
+| Clase 4 · Desafío: Sistema de riego inteligente | `https://SERVIDOR/DesafioHumedad` |
 
 > Ojo: "Ejercicio 2: Servo Motor" (Clase 2) usa la misma ruta `/Ejercicio2Clase2` que
 > "Parpadeando con Repetitivas", así que hoy no se puede abrir por dirección. Hay que darle
@@ -138,7 +138,7 @@ Cada desafío tiene su propia dirección: la del servidor + `#/` + el nombre del
 En Moodle, en una **Página** o **Etiqueta**, pasá el editor a modo HTML (botón `</>`) y pegá:
 
 ```html
-<iframe src="https://SERVIDOR/#/Ejercicio1"
+<iframe src="https://SERVIDOR/Ejercicio1"
         style="width:100%; height:85vh; border:0"
         allow="fullscreen; autoplay; serial"></iframe>
 ```

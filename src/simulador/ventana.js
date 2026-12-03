@@ -30,14 +30,14 @@ export function escucharCodigo(toolBox, alCambiar) {
   return () => window.removeEventListener('storage', escuchar)
 }
 
-/** La dirección de la ventana del simulador (HashRouter en producción). */
+/** La dirección de la ventana del simulador (con "#" solo en la app de escritorio). */
 function urlDeLaVentana(toolBox, { titulo, esquema, etapa }) {
   const consulta = new URLSearchParams()
   if (titulo) consulta.set('titulo', titulo)
   if (esquema) consulta.set('esquema', esquema)
   if (etapa) consulta.set('etapa', etapa)
   const ruta = `/ventana-simulador/${toolBox}?${consulta}`
-  if (import.meta.env.MODE === 'development')
+  if (/^https?:$/.test(window.location.protocol))
     return new URL(ruta, window.location.origin).href
   const url = new URL(window.location.href)
   url.hash = ruta
