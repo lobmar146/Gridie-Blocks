@@ -9,10 +9,11 @@ import {
 } from '@/components/ui/dialog'
 
 const REPO = 'https://github.com/lobmar146/gridie-blocks'
-const LICENCIA_GPL = 'https://www.gnu.org/licenses/gpl-3.0.html'
+const LICENCIA = `${REPO}/blob/main/LICENSE`
+const WEB = 'https://gridie.exactas.unlpam.edu.ar/'
 
 // Programas y bibliotecas de otros que GrIDIE Blocks usa o trae adentro.
-// Todas las licencias son compatibles con la GPL-3.0 de GrIDIE Blocks.
+// Cada uno conserva su propia licencia (ver el archivo LICENSE).
 const TERCEROS = [
   {
     nombre: 'Blockly',
@@ -114,29 +115,34 @@ export const AcercaDe = ({ abierto, alCambiar }) => (
 
         <Seccion titulo="Autoría">
           <p>
-            Desarrollado por Martín Lobos, con aportes de Lucas Díaz y Agustín
-            Echeverría, en la Facultad de Ciencias Exactas y Naturales de la
-            Universidad Nacional de La Pampa (UNLPam) y la UPA.
+            <strong>GrIDIE Blocks</strong>. Autores: Grupo GrIDIE, Facultad de
+            Ciencias Exactas y Naturales, Universidad Nacional de La Pampa
+            (UNLPam).
+          </p>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+            <dt className="text-gray-400">Desarrollador principal</dt>
+            <dd>Martín Lobos</dd>
+            <dt className="text-gray-400">Colaborador</dt>
+            <dd>Lucas Díaz</dd>
+            <dt className="text-gray-400">Directores</dt>
+            <dd>Gustavo Astudillo y Silvia Bast</dd>
+          </dl>
+          <p>
+            Página oficial: <Enlace href={WEB}>{WEB.replace('https://', '').replace(/\/$/, '')}</Enlace>
           </p>
         </Seccion>
 
         <Seccion titulo="Licencia">
-          <p>Copyright © 2026 Martín Lobos y colaboradores.</p>
           <p>
-            GrIDIE Blocks es software libre: podés usarlo, estudiarlo,
-            compartirlo y modificarlo bajo los términos de la{' '}
-            <Enlace href={LICENCIA_GPL}>
-              Licencia Pública General de GNU, versión 3
-            </Enlace>{' '}
-            (GPL-3.0), publicada por la Free Software Foundation. Si lo
-            redistribuís, con cambios o sin ellos, tiene que seguir bajo la
-            misma licencia y con su código fuente disponible.
+            GrIDIE Blocks es software libre bajo la{' '}
+            <Enlace href={LICENCIA}>licencia MIT</Enlace>. Cualquiera puede
+            usarlo, copiarlo, modificarlo y compartirlo, también dentro de
+            otros proyectos, con una sola condición: mantener la mención de
+            autoría de GrIDIE Blocks y el texto de la licencia.
           </p>
           <p>
-            Se distribuye con la esperanza de que sea útil, pero SIN NINGUNA
-            GARANTÍA, ni siquiera la garantía implícita de COMERCIABILIDAD o
-            APTITUD PARA UN PROPÓSITO PARTICULAR. Los detalles están en la
-            licencia.
+            Se ofrece tal cual, sin garantías de ningún tipo. Los detalles
+            están en la licencia.
           </p>
           <p>
             Código fuente: <Enlace href={REPO}>{REPO.replace('https://', '')}</Enlace>
@@ -171,7 +177,7 @@ export const AcercaDe = ({ abierto, alCambiar }) => (
   </Dialog>
 )
 
-// Pie de página del inicio: versión, licencia y el botón para abrir «Acerca de».
+// Pie de página del inicio: versión, licencia, página oficial y el botón para abrir «Acerca de».
 export const PieDePagina = () => {
   const [abierto, setAbierto] = React.useState(false)
   return (
@@ -180,7 +186,7 @@ export const PieDePagina = () => {
       <span aria-hidden="true">·</span>
       <span>
         Software libre bajo{' '}
-        <Enlace href={LICENCIA_GPL}>licencia GPL-3.0</Enlace>
+        <Enlace href={LICENCIA}>licencia MIT</Enlace>
       </span>
       <span aria-hidden="true">·</span>
       <button
@@ -190,6 +196,8 @@ export const PieDePagina = () => {
       >
         Acerca de y licencias
       </button>
+      <span aria-hidden="true">·</span>
+      <Enlace href={WEB}>Página oficial</Enlace>
       <span aria-hidden="true">·</span>
       <Enlace href={REPO}>Código fuente</Enlace>
       <AcercaDe abierto={abierto} alCambiar={setAbierto} />
