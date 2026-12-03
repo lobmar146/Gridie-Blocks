@@ -121,7 +121,10 @@ def miniatura():
     s = f'<rect width="1200" height="630" fill="{FONDO}"/>'
     s += '<radialGradient id="halo" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#2f5a39" stop-opacity=".5"/><stop offset="1" stop-color="#202020" stop-opacity="0"/></radialGradient>'
     s += '<rect width="1200" height="630" fill="url(#halo)"/><rect width="1200" height="630" fill="url(#grilla)"/>'
-    s += palabra(600, 360, 120)
+    # En dos renglones y centrado: WhatsApp muestra la vista chica recortada al cuadrado del medio (630×630).
+    fs = 118
+    s += palabra(600, 292, fs, blocks=False)
+    s += f'<path fill="{BLANCO}" d="{camino("Blocks", fs, 600, 292 + fs*1.32, -fs*0.015, anchor="middle")}"/>'
     return s
 
 open('miniatura.svg', 'w').write(svg(1200, 630, miniatura()))
